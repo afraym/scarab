@@ -1,0 +1,14 @@
+﻿Scarab Tours — Admin
+====================
+
+Public site:  http://localhost/scarap/public/
+Admin panel:  http://localhost/scarap/public/admin
+
+Login:
+  Email:    admin@scarabtours.com
+  Password: password
+
+Database: MySQL `scarab_tours` (root, no password)
+
+Change the admin password after first login.
+Re-seed content: php artisan db:seed --force

@@ -1,0 +1,25 @@
+Hero photo or video
+====================
+
+Photo: replace this site's assets/images/hero.jpg with your own image.
+
+Video: copy an mp4 file here and name it hero.mp4
+       (hero.webm works too)
+
+If hero.mp4 exists, the homepage plays it automatically.
+Delete the video file to go back to the photo.
+
+To force one or the other, edit includes/config.php:
+  'hero_mode' => 'auto'   (video if the file exists, otherwise the photo)
+  'hero_mode' => 'image'
+  'hero_mode' => 'video'
+
+صورة أو فيديو الهيرو
+====================
+
+صورة: استبدل الملف assets/images/hero.jpg بصورتك.
+
+فيديو: حط ملف mp4 هنا باسم hero.mp4
+
+لو ملف الفيديو موجود، الصفحة الرئيسية هتعرضه لوحدها.
+امسح ملف الفيديو عشان ترجع للصورة.

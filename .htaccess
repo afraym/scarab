@@ -1,0 +1,36 @@
+﻿<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # /folder/public/... -> /folder/...
+    RewriteCond %{THE_REQUEST} \s/+(.+)/public/([^\s?]*) [NC]
+    RewriteRule ^public/(.*)$ /%1/%2 [R=301,L]
+
+    # /public/... -> /...
+    RewriteCond %{THE_REQUEST} \s/+public/([^\s?]*) [NC]
+    RewriteRule ^public/(.*)$ /$1 [R=301,L]
+
+    # Never rewrite the front controller itself
+    RewriteRule ^index\.php$ - [L]
+
+    # Map static web assets into /public (works for /scarap and domain root)
+    # Note: /media is handled by Laravel (MediaController) — do not rewrite it here.
+    RewriteRule ^(assets|css|js|build|fonts)/(.*)$ public/$1/$2 [L]
+    RewriteRule ^(favicon\.(ico|svg)|robots\.txt|sitemap\.xml)$ public/$1 [L]
+
+    # Optional: serve /storage/* from public/storage when those files exist
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond public/storage/$1 -f
+    RewriteRule ^storage/(.*)$ public/storage/$1 [L]
+
+    # Existing files/folders in the project root
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Front controller
+    RewriteRule ^ index.php [L]
+</IfModule>
